@@ -246,3 +246,16 @@ body.hx-team .tm-grid-v2 .member-focus { font-size: 14px; }
   body.hx-team .alum-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px; }
   body.hx-team .alum-stat, body.hx-team .alum-stat:last-child { margin: 0; padding: 0; border: 0; }
 }
+
+/* whole photo inside the box: never cropped; any spare space is filled with a
+   soft blurred copy of the same photo (same file, so no extra download) */
+body.hx-team .member-avatar--photo { position: relative; }
+body.hx-team .member-avatar--photo .member-avatar-bg {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  filter: blur(16px) saturate(1.05); transform: scale(1.2); opacity: 0.9; transition: none;
+}
+body.hx-team .member-avatar--photo .member-avatar-img,
+body.hx-team .tm-grid-v2 .member-avatar--photo .member-avatar-img {
+  position: relative; object-fit: contain; object-position: 50% 50%;
+}
+body.hx-team .member-card:hover .member-avatar--photo .member-avatar-bg { transform: scale(1.2); }
